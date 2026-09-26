@@ -8,7 +8,6 @@ import {
 } from "motion/react";
 
 import ProjectContributorMasks from "@/components/project-contributor-masks";
-import { Reveal } from "@/components/reveal";
 import type { WorkProject } from "@/data/work-projects";
 import {
   EASE,
@@ -98,12 +97,12 @@ export default function WorksGrid({
                 }}
                 className={spanFor(idx, visible.length)}
               >
-                <Reveal delay={(idx % 2) * 0.08}>
+                <div>
                   <GridTile
                     project={project}
                     number={projects.indexOf(project) + 1}
                   />
-                </Reveal>
+                </div>
               </motion.li>
             ))}
           </AnimatePresence>

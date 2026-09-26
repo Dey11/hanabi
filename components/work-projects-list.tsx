@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 
-import { Reveal } from "@/components/reveal";
 import WorkCard from "@/components/work-card";
 import type { WorkProject } from "@/data/work-projects";
 
@@ -29,14 +28,13 @@ export default function WorkProjectsList({ projects }: WorkProjectsListProps) {
   return (
     <div className="mt-12 flex w-full max-w-6xl flex-col items-center">
       <div className="flex w-full flex-col items-center gap-16 md:gap-20">
-        {initialProjects.map((project, idx) => (
-          <Reveal
+        {initialProjects.map((project) => (
+          <div
             key={project.title}
             className="w-full [contain-intrinsic-size:auto_720px] [content-visibility:auto]"
-            delay={Math.min(0.04 * idx, 0.16)}
           >
             <WorkCard {...project} />
-          </Reveal>
+          </div>
         ))}
       </div>
 
@@ -73,14 +71,13 @@ export default function WorkProjectsList({ projects }: WorkProjectsListProps) {
           id="additional-work-projects"
           className="mt-16 flex w-full flex-col items-center gap-16 md:mt-20 md:gap-20"
         >
-          {additionalProjects.map((project, idx) => (
-            <Reveal
+          {additionalProjects.map((project) => (
+            <div
               key={project.title}
               className="w-full [contain-intrinsic-size:auto_720px] [content-visibility:auto]"
-              delay={Math.min(0.04 * (idx + INITIAL_VISIBLE_PROJECTS), 0.16)}
             >
               <WorkCard {...project} />
-            </Reveal>
+            </div>
           ))}
         </div>
       )}

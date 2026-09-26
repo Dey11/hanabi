@@ -6,6 +6,7 @@ import Script from "next/script";
 import "../globals.css";
 import { cn } from "@/lib/utils";
 import { SITE_URL } from "@/lib/site-url";
+import SmoothScrollProvider from "@/components/smooth-scroll-provider";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 const siteTitle = "Hanabi | Design & Development Studio for Founders";
@@ -90,7 +91,7 @@ export default function RootLayout({
           strategy="afterInteractive"
         />
         <Analytics />
-        {children}
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
         {process.env.NODE_ENV === "development" ? <Agentation /> : null}
       </body>
     </html>

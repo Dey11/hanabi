@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import Footer from "@/components/footer";
 import Header from "@/components/header";
 import RevealImage from "@/components/reveal-image";
-import { Reveal } from "@/components/reveal";
 import CaseStudyGallery from "@/components/works/case-study-gallery";
 import {
   contributorNames,
@@ -63,7 +62,7 @@ export default async function CaseStudyPage({ params }: CaseStudyParams) {
       <main className="mx-auto grid max-w-7xl gap-10 px-5 pt-28 pb-24 md:pt-32 lg:grid-cols-[20rem_1fr] lg:gap-14">
         {/* Facts stay in view while the gallery scrolls. */}
         <aside className="lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:self-start lg:overflow-y-auto">
-          <Reveal>
+          <div>
             <nav
               aria-label="Case studies"
               className="flex items-center justify-between font-mono text-xs font-medium tracking-[0.06em] text-[#6C6C6C] uppercase"
@@ -95,15 +94,15 @@ export default async function CaseStudyPage({ params }: CaseStudyParams) {
                 </Link>
               </span>
             </nav>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.05}>
+          <div>
             <h1 className="mt-10 text-4xl leading-[0.95] font-medium tracking-[-0.05em] md:text-5xl">
               {titleCase(project.title)}
             </h1>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.1}>
+          <div>
             <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-black/10 pt-5">
               <Fact label="Scope">
                 {project.category
@@ -120,9 +119,9 @@ export default async function CaseStudyPage({ params }: CaseStudyParams) {
               {study?.year ? <Fact label="Year">{study.year}</Fact> : null}
               <Fact label="Status">{project.liveUrl ? "Live" : "Concept"}</Fact>
             </dl>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.15}>
+          <div>
             <div className="mt-8 flex flex-col gap-4 text-[17px] leading-relaxed text-[#3A3A3A]">
               {overview.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
@@ -160,7 +159,7 @@ export default async function CaseStudyPage({ params }: CaseStudyParams) {
                 </span>
               </a>
             ) : null}
-          </Reveal>
+          </div>
         </aside>
 
         <CaseStudyGallery

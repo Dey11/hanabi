@@ -1,4 +1,3 @@
-import { Reveal } from "@/components/reveal";
 import TeamMembersList from "@/components/team-members-list";
 import { Sawarabi_Gothic } from "next/font/google";
 import Image from "next/image";
@@ -57,22 +56,19 @@ export default function StudiosQuoteSection() {
       id="studios"
       className="relative overflow-hidden bg-[#F6F6F6] px-5 pt-10 pb-24 text-center sm:pt-14 sm:pb-28"
     >
-      <Reveal>
+      <div>
         <p className="font-mono text-lg font-medium text-[#6C6C6C] uppercase sm:text-xl">
           Who We Are
         </p>
-      </Reveal>
+      </div>
 
-      <Reveal delay={0.06}>
+      <div>
         <h2 className="pt-4 text-center text-4xl leading-tight font-medium md:text-4xl">
           The People Behind the Pixels.
         </h2>
-      </Reveal>
+      </div>
 
-      <Reveal
-        delay={0.12}
-        className="relative z-10 mx-auto mt-6 w-full max-w-6xl sm:mt-8"
-      >
+      <div className="relative z-10 mx-auto mt-6 w-full max-w-6xl sm:mt-8">
         <div className="@container relative mx-auto min-h-[240px] w-full max-w-4xl sm:min-h-[315px] md:min-h-[370px]">
           <p
             className={`${sawarabiGothic.className} pointer-events-none absolute top-1 right-0 left-0 z-0 text-center text-[clamp(3.2rem,16cqw,8.75rem)] leading-[1.05] font-medium tracking-tighter whitespace-nowrap text-black sm:top-0`}
@@ -99,14 +95,11 @@ export default function StudiosQuoteSection() {
             />
           </div>
         </div>
-      </Reveal>
+      </div>
 
-      <Reveal
-        delay={0.18}
-        className="relative z-10 mx-auto mt-4 w-full max-w-4xl sm:mt-6"
-      >
+      <div className="relative z-10 mx-auto mt-4 w-full max-w-4xl sm:mt-6">
         <TeamMembersList members={teamMembers} />
-      </Reveal>
+      </div>
     </section>
   );
 }

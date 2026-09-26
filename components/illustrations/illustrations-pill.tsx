@@ -1,8 +1,6 @@
 import { Instrument_Serif } from "next/font/google";
 import Link from "next/link";
 
-import { Reveal } from "@/components/reveal";
-
 const serif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
@@ -21,7 +19,7 @@ const DABS = [
 export default function IllustrationsPill() {
   return (
     // Wider than its centred parent, so the stroke runs off both screen edges.
-    <Reveal className="mt-10 w-screen">
+    <div className="mt-10 w-screen">
       <Link
         href="/illustrations"
         className="group relative flex w-full items-center justify-center gap-3 px-7 py-4 text-[#2B1608] transition-transform duration-200 ease-out outline-none focus-visible:ring-2 focus-visible:ring-black/40 active:scale-[0.99] sm:gap-4 sm:px-8"
@@ -73,6 +71,6 @@ export default function IllustrationsPill() {
           <path d="M4 12h16m-6-6 6 6-6 6" />
         </svg>
       </Link>
-    </Reveal>
+    </div>
   );
 }

@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState, type ComponentType } from "react";
 
-import { Reveal } from "@/components/reveal";
 import {
   AutomationGlyph,
   BotGlyph,
@@ -76,11 +75,11 @@ function ServiceTile({ label, Glyph, href }: Service) {
 export default function ServiceGrid() {
   return (
     <ul className="mt-8 flex w-full max-w-4xl flex-wrap justify-center gap-y-3">
-      {SERVICES.map((service, idx) => (
+      {SERVICES.map((service) => (
         <li key={service.label} className="w-1/3 sm:w-1/4 md:w-1/6">
-          <Reveal delay={Math.min(0.03 * idx, 0.2)}>
+          <div>
             <ServiceTile {...service} />
-          </Reveal>
+          </div>
         </li>
       ))}
     </ul>

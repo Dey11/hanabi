@@ -2,7 +2,7 @@
 
 import { ReactLenis } from "lenis/react";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 type SmoothScrollProviderProps = {
   children: ReactNode;
@@ -12,10 +12,23 @@ export default function SmoothScrollProvider({
   children,
 }: SmoothScrollProviderProps) {
   const pathname = usePathname();
+  const [smoothScrollEnabled, setSmoothScrollEnabled] = useState(false);
 
-  // The portal and admin are app-style, sidebar-driven surfaces — native
-  // scrolling behaves better there than Lenis' document-level smoothing.
-  if (pathname.startsWith("/portal") || pathname.startsWith("/admin")) {
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setSmoothScrollEnabled(!mediaQuery.matches);
+
+    update();
+    mediaQuery.addEventListener("change", update);
+    return () => mediaQuery.removeEventListener("change", update);
+  }, []);
+
+  // Keep native scrolling for app surfaces and visitors who request less motion.
+  if (
+    !smoothScrollEnabled ||
+    pathname.startsWith("/portal") ||
+    pathname.startsWith("/admin")
+  ) {
     return <>{children}</>;
   }
 

@@ -62,7 +62,7 @@ bun run start
 - `components/work-card.tsx` renders each work project shell, description, and clipped media area for decorative paper-crane garlands.
 - `components/work-card-gallery.tsx` handles project image layouts based on image count and explicitly lazy loads project gallery images.
 - `components/showreel-video.tsx` autoplays the muted Go Gym clip in the hero showreel, pausing when offscreen or when reduced motion is requested.
-- `components/reveal.tsx` provides the viewport reveal/fade behavior used across the page and by newly mounted work projects.
+- `components/smooth-scroll-provider.tsx` enables Lenis on public pages while keeping native scrolling in the portal, admin, and for reduced-motion visitors. Homepage content appears immediately without viewport-triggered reveals.
 - `components/why-us-cards.tsx` renders the Why Us / Hanabi Difference cards, explicitly lazy loads their card images, and keeps separated mobile spacing for the Quality and Clean Code cards so they do not attach on narrow screens.
 - `components/studios-quote-section.tsx` renders the Studios/Who We Are quote, owns the team member data/order, and mounts the team list.
 - `components/team-members-list.tsx` owns the responsive Studios/Who We Are team list layout.
@@ -80,7 +80,7 @@ Images rendered through `RevealImage` also need an entry in `BLUR_ASSET_PATHS`. 
 bun run gen:blur
 ```
 
-The first three projects in `workProjects` are visible immediately. In the collapsed state, the next project appears only as a blurred, non-interactive peek behind "See more"; full additional projects stay unmounted until visitors click the button, so their existing `Reveal` viewport animation runs when they appear. Paper-crane garlands are anchored inside each project media box, clipped by that project box, with the left and right strings inset from the box sides and spanning top-to-bottom. Go Gym appears second, after Trade Moai, as an App Design project using three independent phone exports. Its white media and description containers match the other project cards. The gallery shows three screens on desktop and tablets, two from 480px, and one on smaller phones. Its video appears only in the hero showreel and autoplays without controls. Comp Ops uses two dashboard exports, including in the hero marquee. Wabisabi retains two project images. Leadly lists Arsh, Roy, Krish, and Dey as contributors.
+The first three projects in `workProjects` are visible immediately. In the collapsed state, the next project appears only as a blurred, non-interactive peek behind "See more"; full additional projects stay unmounted until visitors click the button, then appear without a viewport animation. Paper-crane garlands are anchored inside each project media box, clipped by that project box, with the left and right strings inset from the box sides and spanning top-to-bottom. Go Gym appears second, after Trade Moai, as an App Design project using three independent phone exports. Its white media and description containers match the other project cards. The gallery shows three screens on desktop and tablets, two from 480px, and one on smaller phones. Its video appears only in the hero showreel and autoplays without controls. Comp Ops uses two dashboard exports, including in the hero marquee. Wabisabi retains two project images. Leadly lists Arsh, Roy, Krish, and Dey as contributors.
 
 ## Notes
 

@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import BookCallLink from "@/components/book-call-link";
 import Header from "@/components/header";
 import IllustrationCanvas from "@/components/illustrations/illustration-canvas";
-import { Reveal } from "@/components/reveal";
 import { illustrations, illustrationTiers } from "@/data/illustrations";
 import { EMAIL } from "@/lib/constants";
 
@@ -52,22 +51,22 @@ export default function IllustrationsPage() {
           className="relative z-10 rounded-t-[2.5rem] bg-[#F6F6F6] px-5 pt-20 pb-24 shadow-[0_-24px_60px_-30px_rgba(0,0,0,0.35)] md:pt-24"
         >
           <div className="mx-auto flex max-w-6xl flex-col items-center">
-            <Reveal>
+            <div>
               <p className="font-mono text-lg font-medium text-[#6C6C6C] uppercase sm:text-xl">
                 Pricing
               </p>
-            </Reveal>
-            <Reveal delay={0.06}>
+            </div>
+            <div>
               <h2 className="pt-4 text-center text-4xl leading-tight font-medium text-balance">
                 Custom illustrations for your site, app or brand.{" "}
                 <span className="italic">One piece, a set, or monthly.</span>
               </h2>
-            </Reveal>
+            </div>
 
             <ul className="mt-12 grid w-full gap-5 md:grid-cols-3">
-              {illustrationTiers.map((tier, idx) => (
+              {illustrationTiers.map((tier) => (
                 <li key={tier.name}>
-                  <Reveal delay={0.06 * idx} className="h-full">
+                  <div className="h-full">
                     <article
                       className={[
                         "relative flex h-full flex-col rounded-3xl bg-white p-7 shadow-sm inset-shadow-sm inset-shadow-black/20",
@@ -112,12 +111,12 @@ export default function IllustrationsPage() {
                         Start with {tier.name.toLowerCase()}
                       </BookCallLink>
                     </article>
-                  </Reveal>
+                  </div>
                 </li>
               ))}
             </ul>
 
-            <Reveal delay={0.1}>
+            <div>
               <p className="mt-10 max-w-2xl text-center text-base font-medium text-[#6C6C6C]">
                 Need animation, a mascot or something larger? Mail us at{" "}
                 <a className="text-foreground" href={`mailto:${EMAIL}`}>
@@ -125,7 +124,7 @@ export default function IllustrationsPage() {
                 </a>{" "}
                 for a same-day reply.
               </p>
-            </Reveal>
+            </div>
           </div>
         </section>
       </main>

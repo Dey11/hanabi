@@ -5,7 +5,6 @@ import { useState } from "react";
 
 import ProjectContributorMasks from "@/components/project-contributor-masks";
 import RevealImage from "@/components/reveal-image";
-import { Reveal } from "@/components/reveal";
 import {
   contributorNames,
   projectHref,
@@ -35,9 +34,9 @@ export default function WorksCases({
     <div className="mt-14 flex w-full max-w-6xl flex-col items-center">
       <div className="flex w-full flex-col gap-24 md:gap-32">
         {shown.map((project, idx) => (
-          <Reveal key={project.title} delay={0}>
+          <div key={project.title}>
             <CaseFile project={project} number={idx + 1} />
-          </Reveal>
+          </div>
         ))}
       </div>
 

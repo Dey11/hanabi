@@ -1,7 +1,6 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { Reveal } from "@/components/reveal";
 import RevealImage from "@/components/reveal-image";
 import { marketingAssetUrl } from "@/lib/marketing-assets";
 
@@ -457,29 +456,25 @@ export default function WhyUsCards() {
   return (
     <div className="w-full max-w-6xl pt-10">
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
-        {top.map((item, idx) => {
+        {top.map((item) => {
           const isQuality = item.icon === "quality";
           const orderClass = isQuality
             ? "order-1 md:order-2"
             : "order-2 md:order-1";
 
           return (
-            <Reveal
-              key={item.title}
-              delay={Math.min(0.05 * idx, 0.12)}
-              className={orderClass}
-            >
+            <div key={item.title} className={orderClass}>
               <WhyUsTopCard item={item} />
-            </Reveal>
+            </div>
           );
         })}
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
-        {bottom.map((item, idx) => (
-          <Reveal key={item.title} delay={Math.min(0.05 * idx, 0.12)}>
+        {bottom.map((item) => (
+          <div key={item.title}>
             <WhyUsBottomCard item={item} />
-          </Reveal>
+          </div>
         ))}
       </div>
     </div>

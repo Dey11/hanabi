@@ -4,7 +4,6 @@ import { LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 
 import RevealImage from "@/components/reveal-image";
-import { Reveal } from "@/components/reveal";
 import type { WorkProjectImage } from "@/data/work-projects";
 
 type Columns = 1 | 2;
@@ -38,7 +37,7 @@ export default function CaseStudyGallery({
                 screens ? "aspect-4/5" : "aspect-16/10"
               }`}
             >
-              <Reveal delay={idx === 0 ? 0.1 : 0} className="absolute inset-0">
+              <div className="absolute inset-0">
                 <div
                   className={`absolute inset-0 ${screens ? "p-8 sm:p-12" : "p-4 sm:p-8"}`}
                 >
@@ -59,7 +58,7 @@ export default function CaseStudyGallery({
                     />
                   </div>
                 </div>
-              </Reveal>
+              </div>
             </motion.figure>
           ))}
         </div>
