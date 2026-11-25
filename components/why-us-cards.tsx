@@ -53,7 +53,8 @@ const WHY_US_ITEMS: WhyUsItem[] = [
   },
   {
     title: "Speed",
-    description: "Focused execution that keeps momentum without cutting care.",
+    description:
+      "Same-day replies and short feedback loops keep your project moving.",
     image: {
       src: marketingAssetUrl("whyus/speed.png"),
       alt: "Speed gradient with sprout icon",

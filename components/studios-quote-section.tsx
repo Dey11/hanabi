@@ -41,6 +41,14 @@ const teamMembers = [
     quote: "Clean builds, quiet wonder",
     unoptimizedBanner: true,
   },
+  {
+    name: "Roy",
+    role: "Developer",
+    avatarSrc: marketingAssetUrl("team/roy.png"),
+    bannerSrc: marketingAssetUrl("team/roy-banner.webp"),
+    quote: "Here to be myself",
+    unoptimizedBanner: true,
+  },
 ];
 
 export default function StudiosQuoteSection() {

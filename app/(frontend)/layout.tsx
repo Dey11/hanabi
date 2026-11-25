@@ -8,14 +8,14 @@ import { cn } from "@/lib/utils";
 import { SITE_URL } from "@/lib/site-url";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
-const siteTitle = "Hanabi | Product Design & Web Development Studio";
+const siteTitle = "Hanabi | Design & Development Studio for Founders";
 const siteDescription =
-  "Hanabi designs and builds clear websites, brand systems, and product interfaces for founders and small teams. Book an intro call.";
+  "Hanabi designs and builds websites, web apps and brand identities for founders and small teams. Book an intro call.";
 const ogImage = {
   url: "/og-image.png",
   width: 1200,
   height: 630,
-  alt: "Hanabi product design and web development studio",
+  alt: "Hanabi design and development studio for founders and small teams",
   type: "image/png",
 };
 

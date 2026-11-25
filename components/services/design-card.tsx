@@ -160,8 +160,8 @@ export function DesignCard({ projects }: { projects: string[] }) {
       <div className="flex flex-col gap-2 p-5 pt-2 sm:pt-4">
         <h4 className="text-2xl font-medium">Design</h4>
         <p>
-          We design polished interfaces that feel clear, premium, and effortless
-          for the people using them.
+          We design websites, landing pages, mobile apps and dashboards, with
+          custom illustrations when you need them.
         </p>
       </div>
     </div>

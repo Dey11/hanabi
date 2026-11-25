@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import FooterLiquidGlassButton from "@/components/footer-liquid-glass-button";
 import TransitionFireworksCanvas from "@/components/transition-fireworks-canvas";
 import Image from "next/image";
-import Link from "next/link";
 import { Sawarabi_Gothic } from "next/font/google";
 import { EMAIL, INSTAGRAM, LINKEDIN, TELEGRAM } from "@/lib/constants";
 import { siInstagram, siTelegram, type SimpleIcon } from "simple-icons";
@@ -166,12 +165,6 @@ export default function Footer({ isActive = false }: { isActive?: boolean }) {
           className="absolute inset-x-0 bottom-8 z-30 flex flex-col items-center gap-4 sm:bottom-10"
           aria-label="Footer links"
         >
-          <Link
-            href="/blog"
-            className="text-sm font-medium text-white/75 underline-offset-4 transition-colors hover:text-white hover:underline"
-          >
-            Blog
-          </Link>
           <div className="flex items-center justify-center gap-3 sm:gap-4">
             {SOCIAL_LINKS.map((social) => (
               <a
