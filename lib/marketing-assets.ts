@@ -8,29 +8,13 @@ export const MARKETING_ASSET_BASE_URL = (
   DEFAULT_MARKETING_ASSET_BASE_URL
 ).replace(/\/+$/, "");
 
-// New portfolio exports stay bundled until published to the marketing bucket.
-const BUNDLED_MARKETING_ASSETS = new Set([
-  "projects/compops-dashboard.webp",
-  "projects/compops-organizations.webp",
-  "projects/go-gym-splash.webp",
-  "projects/go-gym-activity.webp",
-  "projects/go-gym-workouts.webp",
-  "projects/go-gym-me.webp",
-  "hero-projects/compopsDashboard.png",
-  "hero-projects/compopsOrganizations.png",
-  "hero-projects/go-gym-reel.mp4",
-  "hero-projects/go-gym-poster.webp",
-]);
-
-/** Resolves marketing assets through the shared delivery adapter. */
+/** Builds a public URL for an immutable image in the marketing R2 bucket. */
 export function marketingAssetUrl(assetPath: string): string {
   const normalizedPath = assetPath
     .replace(/^\/+/, "")
     .split("/")
     .map(encodeURIComponent)
     .join("/");
-
-  if (BUNDLED_MARKETING_ASSETS.has(normalizedPath)) return `/${normalizedPath}`;
 
   return `${MARKETING_ASSET_BASE_URL}/${MARKETING_ASSET_VERSION}/${normalizedPath}`;
 }

@@ -93,7 +93,3 @@ The first three projects in `workProjects` are visible immediately. In the colla
 Marketing content images are stored in the dedicated Cloudflare R2 bucket `hanabi-marketing-assets` under immutable, versioned keys such as `v1/projects/dtc1.png`. The default public base URL is centralized in `lib/marketing-assets.ts`; `NEXT_PUBLIC_MARKETING_ASSET_BASE_URL` can replace it with a custom delivery domain without editing components.
 
 Hanabi logos, client logos, favicons, app icons, social icons, kite SVGs, the web manifest, and the Open Graph image remain in `public/`. Client portal uploads use their existing, separate R2 bucket and `R2_*` environment variables.
-
-### New portfolio media
-
-Comp Ops dashboard exports and the individual Go Gym screens are bundled in `public/projects/`. The Go Gym autoplay showreel lives in `public/hero-projects/`. `lib/marketing-assets.ts` resolves these new files locally; existing marketing imagery continues using the dedicated R2 bucket. After publishing these exports to versioned marketing object keys, remove their entries from `BUNDLED_MARKETING_ASSETS`. Run `bun run gen:blur` after replacing covered images.
