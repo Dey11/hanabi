@@ -57,13 +57,16 @@ export default function Header() {
       ].join(" ")}
     >
       {/* Desktop / tablet header */}
-      <header className="m-5 mx-auto hidden max-w-2xl items-center justify-between rounded-full bg-white p-1.5 shadow-[0_0_3px_0.25px_rgba(0,0,0,0.2)] md:flex">
+      <header className="m-5 mx-auto hidden max-w-3xl items-center justify-between rounded-full bg-white p-1.5 shadow-[0_0_3px_0.25px_rgba(0,0,0,0.2)] md:flex">
         <Link href="/" aria-label="Hanabi home">
           <Image src="/logo.svg" alt="" width={37} height={36} />
         </Link>
 
-        <nav className="flex gap-7" onMouseLeave={() => setItemHovered(null)}>
-          {NAV_ITEMS.slice(0, 2).map((item) => (
+        <nav
+          className="flex gap-5 lg:gap-6"
+          onMouseLeave={() => setItemHovered(null)}
+        >
+          {NAV_ITEMS.slice(0, 3).map((item) => (
             <Link
               key={item.key}
               href={item.href}
@@ -88,8 +91,11 @@ export default function Header() {
           Hanabi
         </span>
 
-        <nav className="flex gap-7" onMouseLeave={() => setItemHovered(null)}>
-          {NAV_ITEMS.slice(2).map((item) => (
+        <nav
+          className="flex gap-5 lg:gap-6"
+          onMouseLeave={() => setItemHovered(null)}
+        >
+          {NAV_ITEMS.slice(3).map((item) => (
             <Link
               key={item.key}
               href={item.href}
@@ -154,8 +160,13 @@ const NAV_ITEMS = [
   },
   {
     key: "works",
-    label: "Our works",
+    label: "Work",
     href: "/#works",
+  },
+  {
+    key: "illustrations",
+    label: "Illustrations",
+    href: "/illustrations",
   },
   {
     key: "why-us",
@@ -164,7 +175,12 @@ const NAV_ITEMS = [
   },
   {
     key: "about-us",
-    label: "About us",
+    label: "About",
     href: "/#studios",
+  },
+  {
+    key: "blog",
+    label: "Blog",
+    href: "/blog",
   },
 ] as const;

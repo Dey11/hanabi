@@ -202,8 +202,8 @@ export function DevelopmentCard() {
       <div className="flex w-full flex-col gap-2 p-5 pt-2 sm:pt-4">
         <h4 className="text-2xl font-medium">Development</h4>
         <p>
-          We craft beautiful, intuitive interfaces for digital platforms, that
-          are easy to launch, scale, maintain.
+          We build marketing sites, web apps, online stores and bots, and
+          rebuild frontends that have aged badly.
         </p>
       </div>
     </div>

@@ -38,6 +38,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: absoluteUrl("/"),
     },
     {
+      url: absoluteUrl("/illustrations"),
+    },
+    {
       url: absoluteUrl("/blog"),
       lastModified: latestPostUpdate,
     },

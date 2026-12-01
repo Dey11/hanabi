@@ -1,6 +1,8 @@
 import { DesignCard } from "./design-card";
 import { DevelopmentCard } from "./development-card";
 import { BrandingCard } from "./branding-card";
+import ServiceGrid from "./service-grid";
+import IllustrationsPill from "@/components/illustrations/illustrations-pill";
 import { EMAIL } from "@/lib/constants";
 import { Reveal } from "@/components/reveal";
 import Image from "next/image";
@@ -16,20 +18,6 @@ const sawarabiGothic = Sawarabi_Gothic({
   subsets: ["latin"],
   weight: ["400"],
 });
-
-type ExtraService = {
-  label: string;
-  muted?: boolean;
-};
-
-const EXTRA_SERVICES: ExtraService[] = [
-  { label: "AI Automation" },
-  { label: "Telegram Bots" },
-  { label: "Discord Bots" },
-  { label: "Frontend Revamp" },
-  { label: "Design Systems" },
-  { label: "E-Commerce" },
-];
 
 function TestimonialBrandLogo({ invert = false }: { invert?: boolean }) {
   return (
@@ -91,41 +79,11 @@ export default function ServiceCards({
         </Reveal>
       </div>
 
-      <div className="mt-8 grid w-full max-w-[1248px] grid-cols-2 gap-3 px-0 sm:grid-cols-3 md:grid-cols-6">
-        {EXTRA_SERVICES.map((service, idx) => {
-          return (
-            <Reveal
-              key={service.label}
-              delay={Math.min(0.02 * idx, 0.14)}
-              className="min-w-0"
-            >
-              <div
-                className={[
-                  "relative flex h-11 items-center justify-center rounded-xl px-4 text-center",
-                  service.muted
-                    ? ""
-                    : "border border-black/8 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_4px_12px_-10px_rgba(0,0,0,0.28),0_1px_0_rgba(255,255,255,0.92)_inset]",
-                  service.muted ? "text-[#8A8A8A]" : "text-foreground",
-                ].join(" ")}
-              >
-                {!service.muted ? (
-                  <span
-                    className="pointer-events-none absolute inset-x-0 top-0 h-1/2 rounded-t-xl bg-linear-to-b from-white via-white/50 to-transparent opacity-70"
-                    aria-hidden
-                  />
-                ) : null}
-                <span className="relative max-w-full text-sm leading-tight font-medium text-pretty">
-                  {service.label}
-                </span>
-              </div>
-            </Reveal>
-          );
-        })}
-      </div>
+      <ServiceGrid />
 
       <Reveal delay={0.06}>
         <p className="mt-10 max-w-2xl text-center text-base font-medium text-[#6C6C6C]">
-          Need a tailored solution for your needs? <br />
+          Need something that isn't listed? <br />
           Mail us at{" "}
           <a className="text-foreground" href={`mailto:${EMAIL}`}>
             {EMAIL}
@@ -137,6 +95,7 @@ export default function ServiceCards({
         </p>
       </Reveal>
 
+      <IllustrationsPill />
       {false ? (
         <div className="my-16 flex w-full max-w-6xl flex-col items-center justify-center gap-10 px-4 md:my-20 md:flex-row md:justify-between md:gap-14 md:px-0">
           <Reveal delay={0}>

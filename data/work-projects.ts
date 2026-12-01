@@ -13,6 +13,14 @@ export type WorkProjectContributor =
   | "sagarika"
   | "arsh";
 
+export const contributorNames: Record<WorkProjectContributor, string> = {
+  krish: "Krish",
+  roy: "Roy",
+  dey: "Dey",
+  sagarika: "Sagarika",
+  arsh: "Arsh",
+};
+
 /**
  * Layout follows image count (see `work-card-gallery.tsx`):
  * 1 — centered inset tile
@@ -31,21 +39,52 @@ export type WorkProjectImages =
       WorkProjectImage,
     ];
 
+/**
+ * Long-form content for a project's case study page (`/work/[slug]`). Every
+ * field is optional; the page falls back to the card description and images.
+ */
+export type WorkCaseStudy = {
+  /** Lead paragraphs beside the gallery. */
+  overview?: readonly string[];
+  year?: string;
+  /** Titled sections such as Challenge, Approach and Outcome. */
+  sections?: readonly { heading: string; body: string }[];
+  /** Extra images shown after the card images. */
+  gallery?: readonly WorkProjectImage[];
+};
+
 export type WorkProject = {
   title: string;
   category: string;
   description: string;
   images: WorkProjectImages;
+  galleryLayout?: "screens";
   contributors: readonly WorkProjectContributor[];
   liveUrl?: string;
+  caseStudy?: WorkCaseStudy;
 };
+
+export const projectSlug = (project: WorkProject) =>
+  project.title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+export const projectHref = (project: WorkProject) =>
+  `/work/${projectSlug(project)}`;
+
+/** "DOWN THE COVE" → "Down The Cove" for display headings. */
+export const titleCase = (title: string) =>
+  title.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+
+export const pad = (n: number) => String(n).padStart(2, "0");
 
 export const workProjects: readonly WorkProject[] = [
   {
     title: "TRADE MOAI",
     category: "WEB APP | PRODUCT UI",
     description:
-      "A focused trading interface concept designed around fast scanning, clear positions, and confident decision-making.",
+      "A trading web app concept: an interface built for scanning positions fast and deciding with confidence.",
     contributors: ["krish", "dey"],
     images: [
       {
@@ -59,11 +98,33 @@ export const workProjects: readonly WorkProject[] = [
     ],
   },
   {
+    title: "GO GYM",
+    category: "APP DESIGN",
+    description:
+      "A fitness app design concept with fluid onboarding, a bold visual identity, and a dashboard that turns daily activity into habits.",
+    contributors: ["krish"],
+    galleryLayout: "screens",
+    images: [
+      {
+        src: marketingAssetUrl("projects/go-gym-splash.webp"),
+        alt: "Go Gym splash screen",
+      },
+      {
+        src: marketingAssetUrl("projects/go-gym-activity.webp"),
+        alt: "Go Gym physical activity selection",
+      },
+      {
+        src: marketingAssetUrl("projects/go-gym-workouts.webp"),
+        alt: "Go Gym workout library",
+      },
+    ],
+  },
+  {
     title: "DOWN THE COVE",
     category: "WEBSITE | LANDING",
     liveUrl: "https://dtc.cooldash.xyz",
     description:
-      "A fresh landing experience designed to capture the brand's coastal calm and community-driven story.",
+      "An online store redesign and migration for a coastal, community-driven brand.",
     contributors: ["krish", "dey"],
     images: [
       {
@@ -85,7 +146,7 @@ export const workProjects: readonly WorkProject[] = [
     category: "WEBSITE | LANDING",
     liveUrl: "https://ballaratsports.vercel.app",
     description:
-      "A bold and energetic digital presence built for a community-driven sports brand that lives and breathes competition.",
+      "A bold, energetic website for Ballarat Box Sports, a community sports brand.",
     contributors: ["krish", "dey"],
     images: [
       {
@@ -107,7 +168,7 @@ export const workProjects: readonly WorkProject[] = [
     category: "WEBSITE | BRANDING",
     liveUrl: "https://wabisabi.pics",
     description:
-      "A calm, tactile web experience shaped around imperfect beauty, considered details, and a quietly memorable brand presence.",
+      "A website and brand identity for Wabisabi, built around a calm, tactile look.",
     contributors: ["dey", "sagarika"],
     images: [
       {
@@ -118,27 +179,22 @@ export const workProjects: readonly WorkProject[] = [
         src: marketingAssetUrl("projects/wabisabi2.png"),
         alt: "Wabisabi feature section",
       },
-      {
-        src: marketingAssetUrl("projects/wabisabi3.png"),
-        alt: "Wabisabi brand detail",
-      },
     ],
   },
   {
-    title: "GOT NEXT",
+    title: "COMP OPS",
     category: "WEB APP | PRODUCT UI",
-    liveUrl: "https://gotnext.gg",
     description:
-      "A clean and focused product interface designed to help users discover, track, and engage with what matters most.",
+      "A web app for competitive gaming: tournaments, leagues and communities, with clear tools for players and organizers.",
     contributors: ["krish"],
     images: [
       {
-        src: marketingAssetUrl("projects/gotnextHero.png"),
-        alt: "Got Next hero screen",
+        src: marketingAssetUrl("projects/compops-dashboard.webp"),
+        alt: "Comp Ops game dashboard with upcoming tournaments and competition navigation",
       },
       {
-        src: marketingAssetUrl("projects/gotnextDashboard.png"),
-        alt: "Got Next dashboard overview",
+        src: marketingAssetUrl("projects/compops-organizations.webp"),
+        alt: "Comp Ops organization workspace with teams, members, and activity",
       },
     ],
   },
@@ -147,7 +203,7 @@ export const workProjects: readonly WorkProject[] = [
     category: "WEBSITE | BRANDING",
     liveUrl: "https://thomasbewick.co.uk",
     description:
-      "A refined editorial web presence honouring the legacy of a master engraver - balancing heritage craft with modern digital storytelling.",
+      "An editorial website for the master engraver Thomas Bewick, pairing heritage craft with modern storytelling.",
     contributors: ["dey", "sagarika"],
     images: [
       {
@@ -165,8 +221,8 @@ export const workProjects: readonly WorkProject[] = [
     category: "WEB APP | PRODUCT UI",
     liveUrl: "https://leadly.tryhanabi.com",
     description:
-      "A streamlined lead management platform designed to help teams track, nurture, and convert prospects with clarity and speed.",
-    contributors: ["arsh", "roy"],
+      "A lead management web app that helps teams track, follow up with and convert prospects.",
+    contributors: ["arsh", "roy", "krish", "dey"],
     images: [
       {
         src: marketingAssetUrl("projects/leadly1.png"),
