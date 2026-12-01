@@ -11,6 +11,14 @@ const sawarabiGothic = Sawarabi_Gothic({
 
 const teamMembers = [
   {
+    name: "Roy",
+    role: "Developer",
+    avatarSrc: marketingAssetUrl("team/roy.png"),
+    bannerSrc: marketingAssetUrl("team/roy-banner.webp"),
+    quote: "Here to be myself",
+    unoptimizedBanner: true,
+  },
+  {
     name: "Krish",
     role: "Designer",
     avatarSrc: marketingAssetUrl("team/krish.png"),
@@ -39,14 +47,6 @@ const teamMembers = [
     avatarSrc: marketingAssetUrl("team/arsh.png"),
     bannerSrc: marketingAssetUrl("team/arsh-banner.webp"),
     quote: "Clean builds, quiet wonder",
-    unoptimizedBanner: true,
-  },
-  {
-    name: "Roy",
-    role: "Developer",
-    avatarSrc: marketingAssetUrl("team/roy.png"),
-    bannerSrc: marketingAssetUrl("team/roy-banner.webp"),
-    quote: "Here to be myself",
     unoptimizedBanner: true,
   },
 ];
