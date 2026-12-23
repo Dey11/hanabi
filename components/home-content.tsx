@@ -65,14 +65,14 @@ export default function HomeContent({ works }: { works: ReactNode }) {
             <div className="mx-4 mt-32 w-full max-w-2xl rounded-3xl px-4 py-4 md:mx-0 md:mt-48 md:px-0 md:py-0">
               <div>
                 <h1 className="font-inter mx-auto max-w-xl text-4xl leading-tight font-medium text-balance md:text-5xl">
-                  Your Digital Impression. Simple and Beautiful
+                  One team for web design and development
                 </h1>
               </div>
 
               <div>
                 <p className="mx-auto max-w-2xl pt-5 text-lg font-medium text-pretty text-[#6C6C6C]">
-                  Hanabi designs and builds websites, brand systems, and product
-                  interfaces for founders and small teams.
+                  Hanabi creates brand identities and builds websites, online
+                  stores and web apps for founders and small teams.
                 </p>
               </div>
             </div>

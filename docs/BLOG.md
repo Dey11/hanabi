@@ -41,6 +41,20 @@ bun run payload:jobs
 
 On a serverless host, call `/cms-api/payload-jobs/run?queue=default` at least once per minute with `Authorization: Bearer $PAYLOAD_CRON_SECRET`. The endpoint is denied when the secret is absent or invalid.
 
+## Search curation
+
+Only posts closest to what Hanabi sells stay indexable. `scripts/curate-blog.ts` holds that list and turns on "Hide from search engines" for every other published post, which also drops it from the sitemap. To bring a post back, add its slug to `INDEXED_SLUGS` and run the script, or clear the checkbox in the CMS (a later run of the script would set it again).
+
+`lib/blog/merged-posts.ts` lists articles folded into another one; `next.config.ts` redirects the old URLs. The text added to each surviving article is in `content/blog-merges`.
+
+The script is a dry run by default. It needs the production `DATABASE_URL` and any `PAYLOAD_SECRET`:
+
+```bash
+node --env-file=.env --import tsx scripts/curate-blog.ts
+```
+
+Add `--apply --confirm-site=www.tryhanabi.com` to write. After the redirects are deployed, add `--unpublish-merged` to take the merged articles out of the blog lists and RSS feed.
+
 ## Public routes
 
 - `/blog`: archive and featured article

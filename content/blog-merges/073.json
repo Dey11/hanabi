@@ -1,0 +1,14 @@
+{
+  "insertBeforeHeading": "URLs, titles, and what you should not promise",
+  "markdown": "## What Behzad could follow during the Down the Cove move\n\nDown the Cove is a coastal, community-driven brand. Hanabi’s work on its online store was a full restructure, migration and redesign as the brand moved off an old WooCommerce site.\n\nBehzad, our client at Down the Cove, described the work this way. “They shared their technical knowledge clearly, including staging, DNS, deployment and integrations, so we understood the process. The new site is a big improvement: cleaner, more professional and smoother across mobile and desktop.”\n\nThere’s a useful question for a store owner in the first half of that account. When the studio tells you a part of the move is ready, do you know what you can check for yourself?\n\nTake an integration, the connection between your store and another service. You might recognize the name of a plugin on an invoice and still be unsure what you’d miss if it went away. Ask the person who uses that service to walk you through an ordinary order. Where do they look for it? What information do they expect to find there? What would they have to enter by hand if the connection went away?\n\nPut those answers beside the plugin on your list. Ask the studio to explain how you’ll check that work on the new store and which parts you can try before customers arrive. Now the person who handles orders has a specific job in the review, even if they’ve never opened the plugin settings.",
+  "replacements": [
+    {
+      "old": "Leave theme settings you cannot explain to the next person. If a color, a font, or a checkout field exists because a screen in WooCommerce was checked in 2019, it is a candidate to drop. Hanabi’s public ecommerce example is Down the Cove: a restructure, a migration, and a redesign, the kind of project where leaving WooCommerce is the point. The lesson to copy is the edit. Catalog truth comes along. What the shopper feels — finding a product, understanding it, paying — gets rebuilt. The plugin list does not.",
+      "new": "Check the old theme settings with whoever runs the shop. If nobody can explain why a checkout field is there, find out who uses the answer before you carry the field over."
+    },
+    {
+      "old": "If you want that edit done as a designed and built storefront, start from the shops already in [Hanabi’s selected work](https://www.tryhanabi.com/#works). Down the Cove is the public migration. The fit is a brand with a catalog to carry and a theme’s worth of patches to leave.\n",
+      "new": "You can see Down the Cove in [Hanabi’s selected work](https://www.tryhanabi.com/#works)."
+    }
+  ]
+}

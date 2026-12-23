@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { withPayload } from "@payloadcms/next/withPayload";
+import { MERGED_POSTS } from "./lib/blog/merged-posts";
 import { MARKETING_ASSET_BASE_URL } from "./lib/marketing-assets";
 
 const remotePatterns = [new URL(`${MARKETING_ASSET_BASE_URL}/**`)];
@@ -10,6 +11,13 @@ if (process.env.PAYLOAD_MEDIA_BASE_URL) {
 }
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return Object.entries(MERGED_POSTS).map(([source, destination]) => ({
+      source: `/blog/${source}`,
+      destination: `/blog/${destination}`,
+      permanent: true,
+    }));
+  },
   allowedDevOrigins: [
     "codevps.tailc7cd0f.ts.net",
     "100.86.129.41",

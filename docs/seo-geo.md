@@ -64,7 +64,7 @@ Intent labels:
 
 ### Primary terms for the homepage
 
-Use these in the document title, the meta description, one heading, and the opening paragraph. Do not stack them into the hero line if it ruins the brand voice. The title tag can carry the search language. The H1 can stay more Hanabi.
+Use these in the document title, the meta description, one heading, and the opening paragraph. Do not stack them into the hero line if it ruins the brand voice. The title tag can carry the search language. The H1 should still say plainly what Hanabi does.
 
 | Term                         | Intent | Where it belongs                                      |
 | ---------------------------- | ------ | ----------------------------------------------------- |
@@ -86,7 +86,7 @@ Current meta description:
 
 `Hanabi designs and builds clear websites, brand systems, and product interfaces for founders and small teams. Book an intro call.`
 
-The H1, "Your Digital Impression. Simple and Beautiful," remains the brand line. The visible sentence beneath it names what the studio makes and who it serves.
+The H1 is "One team for web design and development." The visible sentence beneath it names what the studio makes and who it serves.
 
 ### Terms to build with pages, not with the homepage alone
 
@@ -127,7 +127,7 @@ Use this when the homepage is redesigned. The visual standard stays Hanabi's. Th
 
 ### Sections that earn the click and the citation
 
-1. **Hero.** Brand line, one concrete sentence, intro call, link to work.
+1. **Hero.** Plain headline, one concrete sentence, intro call, link to work.
 2. **Services.** Design, development, branding, plus the smaller offers (automation, bots, frontend revamp, design systems, ecommerce). Each block should say the outcome in one sentence.
 3. **Selected work.** Project name, what it is, and a link. A later version gives each project its own page with the problem, the decisions, and the stack.
 4. **How an engagement works.** A short sequence: intro call, scope, design, build, launch, portal handoff. AI answers quote sequences.
