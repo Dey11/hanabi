@@ -224,12 +224,6 @@
     },
     {
       "post": "dashboards-people-can-scan",
-      "target": "product-design-for-founders",
-      "anchor": "the unit the job uses",
-      "sentence": "Use the unit the job uses."
-    },
-    {
-      "post": "dashboards-people-can-scan",
       "target": "figma-or-the-browser",
       "anchor": "Test with ugly data",
       "sentence": "Test with ugly data."
@@ -263,12 +257,6 @@
       "target": "when-a-startup-needs-a-design-system",
       "anchor": "One type scale, one set of colors, one button style",
       "sentence": "One type scale, one set of colors, one button style."
-    },
-    {
-      "post": "product-design-for-founders",
-      "target": "brand-identity-when-you-only-have-a-name",
-      "anchor": "Taste can guide the brand",
-      "sentence": "Taste can guide the brand."
     },
     {
       "post": "product-design-for-founders",
@@ -389,18 +377,6 @@
       "target": "landing-pages-for-founders",
       "anchor": "Say what this is, who it is for",
       "sentence": "Say what this is, who it is for, and how to talk to a person."
-    },
-    {
-      "post": "pages-a-seed-stage-site-needs",
-      "target": "brief-a-studio-for-a-marketing-site",
-      "anchor": "Pick one path and use it everywhere",
-      "sentence": "Pick one path and use it everywhere."
-    },
-    {
-      "post": "landing-pages-for-founders",
-      "target": "brief-a-studio-for-a-marketing-site",
-      "anchor": "one action",
-      "sentence": "Then one action."
     },
     {
       "post": "landing-pages-for-founders",

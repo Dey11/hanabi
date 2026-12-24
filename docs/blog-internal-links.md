@@ -4,7 +4,7 @@ Status: proposed, not applied. Taken from the published posts on 24 December 202
 
 `content/blog-links.json` is the source for `scripts/link-blog-posts.ts`. This page shows the same edits for review. To drop an edit, delete its entry from the JSON file.
 
-- 72 new links between the 25 kept posts. Each one turns an existing phrase into a link.
+- 68 new links between the 25 kept posts. Each one turns an existing phrase into a link.
 - 12 links inside paragraphs that point at hidden posts: 2 replaced, 10 removed.
 - None of the 25 kept posts has a paragraph link to one of the 5 redirected posts.
 
@@ -55,14 +55,12 @@ The linked phrase is in bold inside its sentence.
 | figma-or-the-browser                     | walk a flow with a founder                           | product-design-for-founders              | You can **walk a flow with a founder** and rearrange the steps before anyone has named a component.                                                                                                                                        |
 | figma-or-the-browser                     | Real components                                      | when-a-startup-needs-a-design-system     | **Real components** are the last push.                                                                                                                                                                                                     |
 | figma-or-the-browser                     | data in the wrong state                              | mvp-that-feels-finished                  | Empty-looking data, very long data, and **data in the wrong state** are design inputs.                                                                                                                                                     |
-| dashboards-people-can-scan               | the unit the job uses                                | product-design-for-founders              | Use **the unit the job uses**.                                                                                                                                                                                                             |
 | dashboards-people-can-scan               | Test with ugly data                                  | figma-or-the-browser                     | **Test with ugly data**.                                                                                                                                                                                                                   |
 | dashboards-people-can-scan               | the product still has too many rooms                 | mvp-that-feels-finished                  | If **the product still has too many rooms**, the scan will not survive the extra doors.                                                                                                                                                    |
 | mvp-that-feels-finished                  | the workflow a new person must complete              | product-design-for-founders              | Pick **the workflow a new person must complete** to get the value you promised.                                                                                                                                                            |
 | mvp-that-feels-finished                  | try a long name now                                  | figma-or-the-browser                     | If the real data will be long, **try a long name now**.                                                                                                                                                                                    |
 | mvp-that-feels-finished                  | dashboards of every metric                           | dashboards-people-can-scan               | Postpone customization, themes, and **dashboards of every metric**.                                                                                                                                                                        |
 | mvp-that-feels-finished                  | One type scale, one set of colors, one button style  | when-a-startup-needs-a-design-system     | **One type scale, one set of colors, one button style**.                                                                                                                                                                                   |
-| product-design-for-founders              | Taste can guide the brand                            | brand-identity-when-you-only-have-a-name | **Taste can guide the brand**.                                                                                                                                                                                                             |
 | product-design-for-founders              | dashboards for numbers they might want later         | dashboards-people-can-scan               | Founders add **dashboards for numbers they might want later**.                                                                                                                                                                             |
 | replatform-without-losing-search         | A store move                                         | what-to-migrate-from-woocommerce         | **A store move** adds checkout to this list.                                                                                                                                                                                               |
 | replatform-without-losing-search         | really a new site                                    | frontend-revamp-or-rebuild               | If the replatform is **really a new site** that has to stay findable, the design and the build belong in one scope.                                                                                                                        |
@@ -83,8 +81,6 @@ The linked phrase is in bold inside its sentence.
 | signs-a-website-needs-a-revamp           | no safe place to edit the words                      | editable-without-a-page-builder          | Every page is a one-off, sections cannot be reused, and there is **no safe place to edit the words**.                                                                                                                                      |
 | signs-a-website-needs-a-revamp           | before you hire anyone                               | how-to-hire-a-design-studio              | Read them as a list **before you hire anyone**:                                                                                                                                                                                            |
 | pages-a-seed-stage-site-needs            | Say what this is, who it is for                      | landing-pages-for-founders               | **Say what this is, who it is for**, and how to talk to a person.                                                                                                                                                                          |
-| pages-a-seed-stage-site-needs            | Pick one path and use it everywhere                  | brief-a-studio-for-a-marketing-site      | **Pick one path and use it everywhere**.                                                                                                                                                                                                   |
-| landing-pages-for-founders               | one action                                           | brief-a-studio-for-a-marketing-site      | Then **one action**.                                                                                                                                                                                                                       |
 | landing-pages-for-founders               | edit those without restacking the page               | editable-without-a-page-builder          | A founder should be able to **edit those without restacking the page**.                                                                                                                                                                    |
 | brief-a-studio-for-a-marketing-site      | a small system                                       | brand-identity-when-you-only-have-a-name | If it does not, say "name only" and let the project include **a small system**: type, color, and a sentence the site can repeat.                                                                                                           |
 | brief-a-studio-for-a-marketing-site      | Let the structure come from those jobs               | pages-a-seed-stage-site-needs            | **Let the structure come from those jobs**.                                                                                                                                                                                                |
@@ -127,17 +123,17 @@ Counts links inside paragraphs only.
 | editable-without-a-page-builder          | 0      | 6     | 3                            |
 | nextjs-for-company-sites                 | 0      | 3     | 3                            |
 | rebrand-without-confusing-customers      | 0      | 3     | 3                            |
-| brand-identity-when-you-only-have-a-name | 0      | 4     | 3                            |
+| brand-identity-when-you-only-have-a-name | 0      | 3     | 3                            |
 | figma-or-the-browser                     | 0      | 3     | 3                            |
-| dashboards-people-can-scan               | 0      | 3     | 3                            |
+| dashboards-people-can-scan               | 0      | 3     | 2                            |
 | mvp-that-feels-finished                  | 1      | 4     | 4                            |
-| product-design-for-founders              | 0      | 4     | 2                            |
+| product-design-for-founders              | 0      | 3     | 1                            |
 | replatform-without-losing-search         | 0      | 6     | 2                            |
 | clean-code-on-a-marketing-site           | 0      | 4     | 3                            |
 | frontend-revamp-or-rebuild               | 1      | 2     | 4                            |
 | store-migration-without-broken-checkout  | 2      | 2     | 3                            |
 | ecommerce-redesign-what-to-keep          | 1      | 3     | 3                            |
 | signs-a-website-needs-a-revamp           | 1      | 2     | 3                            |
-| pages-a-seed-stage-site-needs            | 0      | 2     | 2                            |
-| landing-pages-for-founders               | 0      | 2     | 2                            |
-| brief-a-studio-for-a-marketing-site      | 0      | 7     | 4                            |
+| pages-a-seed-stage-site-needs            | 0      | 2     | 1                            |
+| landing-pages-for-founders               | 0      | 2     | 1                            |
+| brief-a-studio-for-a-marketing-site      | 0      | 5     | 4                            |
