@@ -43,7 +43,7 @@ On a serverless host, call `/cms-api/payload-jobs/run?queue=default` at least on
 
 ## Search curation
 
-Only posts closest to what Hanabi sells stay indexable. `scripts/curate-blog.ts` holds that list and turns on "Hide from search engines" for every other published post, which also drops it from the sitemap. To bring a post back, add its slug to `INDEXED_SLUGS` and run the script, or clear the checkbox in the CMS (a later run of the script would set it again).
+Only posts closest to what Hanabi sells, plus a few that already get Google impressions, stay indexable. `scripts/curate-blog.ts` holds that list and turns on "Hide from search engines" for every other published post, which also drops it from the sitemap. To bring a post back, add its slug to `INDEXED_SLUGS` and run the script, or clear the checkbox in the CMS (a later run of the script would set it again).
 
 `lib/blog/merged-posts.ts` lists articles folded into another one; `next.config.ts` redirects the old URLs. The text added to each surviving article is in `content/blog-merges`.
 

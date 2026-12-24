@@ -35,13 +35,17 @@ const INDEXED_SLUGS = new Set([
   "brand-identity-when-you-only-have-a-name",
   "rebrand-without-confusing-customers",
   "when-a-startup-needs-a-design-system",
+  "checkout-friction",
+  "clean-code-on-a-marketing-site",
+  "figma-or-the-browser",
+  "what-a-telegram-bot-is-good-for",
+  "dashboards-people-can-scan",
 ]);
 
 const REVISIONS: Readonly<Record<string, string>> = {
   "brief-a-studio-for-a-marketing-site": "002.json",
   "brand-identity-when-you-only-have-a-name": "031.json",
   "when-a-startup-needs-a-design-system": "054.json",
-  "what-to-migrate-from-woocommerce": "073.json",
 };
 
 type Revision = {

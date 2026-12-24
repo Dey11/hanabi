@@ -57,7 +57,6 @@ bun run start
 - `components/seamless-marquee.tsx` provides the package-free, duplicated-track marquee used by the hero and inline service marquees.
 - `components/book-call-link.tsx` is the direct Cal.com link used by mobile booking CTAs.
 - `components/cal-popup-button.tsx` remains the desktop Cal.com popup embed.
-- `components/trusted-by.tsx` server-renders the testimonials: one lead quote, two shorter quotes, and a row of other client logos. Quotes are the clients' own words; mark cuts with "…".
 - `components/services/*-card.tsx` renders Services section cards and explicitly lazy loads their card images.
 - `components/work-projects-list.tsx` owns the works list client interaction. It shows the first three projects initially, renders a blurred, non-interactive peek of the next project behind the rounded-full "See more" button with a `#E3E3E3/80` fill, light vertical gradient stroke, subtle layered shadows, and active scale feedback, then mounts the remaining projects on click.
 - `components/work-card.tsx` renders each work project shell, description, and clipped media area for decorative paper-crane garlands.
