@@ -62,7 +62,7 @@ Add `--apply --confirm-site=www.tryhanabi.com` to write. After the redirects are
 - `/blog/category/[slug]`: topic archive
 - `/blog/author/[slug]`: author archive
 - `/blog/feed.xml`: RSS feed
-- `/sitemap.xml`: public URLs from Payload
+- `/sitemap.xml`: public URLs from Payload, generated on every request. Keep it dynamic: Vercel serves a prerendered sitemap as a fixed file that only changes on deploy
 - `/robots.txt`: crawler rules, with portal and CMS paths blocked
 
 Article pages emit `BlogPosting` and `BreadcrumbList` JSON-LD. FAQs remain visible content, but [Google retired FAQ rich results in 2026](https://developers.google.com/search/updates). Articles also expose canonical, Open Graph, Twitter, author, publication, and modification metadata.

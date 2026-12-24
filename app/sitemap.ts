@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getSitemapContent } from "@/lib/blog/data";
 import { absoluteUrl } from "@/lib/site-url";
 
-export const revalidate = 900;
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { posts, categories, authors } = await getSitemapContent();
