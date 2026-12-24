@@ -12,11 +12,18 @@ if (process.env.PAYLOAD_MEDIA_BASE_URL) {
 
 const nextConfig: NextConfig = {
   async redirects() {
-    return Object.entries(MERGED_POSTS).map(([source, destination]) => ({
-      source: `/blog/${source}`,
-      destination: `/blog/${destination}`,
-      permanent: true,
-    }));
+    return [
+      ...Object.entries(MERGED_POSTS).map(([source, destination]) => ({
+        source: `/blog/${source}`,
+        destination: `/blog/${destination}`,
+        permanent: true,
+      })),
+      {
+        source: "/blog/author/hanabi/:path*",
+        destination: "/blog/author/shreyan-dey",
+        permanent: true,
+      },
+    ];
   },
   allowedDevOrigins: [
     "codevps.tailc7cd0f.ts.net",

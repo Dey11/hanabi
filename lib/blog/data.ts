@@ -3,30 +3,18 @@ import { unstable_cache } from "next/cache";
 import { cache } from "react";
 import { getPayload, type Where } from "payload";
 import type { Author, Category, Post } from "@/payload-types";
+import { listedPostConditions, publicPostConditions } from "./post-visibility";
+import { relatedCategorySlugs } from "./related-categories";
 
 const getPayloadClient = cache(() => getPayload({ config }));
-
-function publicPostConditions(): Where[] {
-  return [
-    {
-      _status: {
-        equals: "published",
-      },
-    },
-    {
-      publishedAt: {
-        less_than_equal: new Date().toISOString(),
-      },
-    },
-  ];
-}
 
 type PostListOptions = {
   page?: number;
   limit?: number;
   categoryId?: Category["id"];
+  categorySlug?: Category["slug"];
   authorId?: Author["id"];
-  excludeId?: Post["id"];
+  excludeIds?: Post["id"][];
 };
 
 export const getPosts = unstable_cache(
@@ -34,20 +22,24 @@ export const getPosts = unstable_cache(
     page = 1,
     limit = 12,
     categoryId,
+    categorySlug,
     authorId,
-    excludeId,
+    excludeIds,
   }: PostListOptions = {}) => {
     const payload = await getPayloadClient();
-    const conditions: Where[] = publicPostConditions();
+    const conditions: Where[] = listedPostConditions();
 
     if (categoryId) {
       conditions.push({ categories: { contains: categoryId } });
     }
+    if (categorySlug) {
+      conditions.push({ "categories.slug": { equals: categorySlug } });
+    }
     if (authorId) {
       conditions.push({ authors: { contains: authorId } });
     }
-    if (excludeId) {
-      conditions.push({ id: { not_equals: excludeId } });
+    if (excludeIds?.length) {
+      conditions.push({ id: { not_in: excludeIds } });
     }
 
     return payload.find({
@@ -61,9 +53,32 @@ export const getPosts = unstable_cache(
       where: { and: conditions },
     });
   },
-  ["blog-post-list"],
+  ["blog-listed-posts"],
   { tags: ["blog-public"], revalidate: 300 },
 );
+
+export async function getRelatedPosts(
+  postId: Post["id"],
+  category: Category | undefined,
+  limit = 3,
+) {
+  const related: Post[] = [];
+  const categorySlugs = category
+    ? [category.slug, ...relatedCategorySlugs(category.slug)]
+    : [];
+
+  for (const categorySlug of [...categorySlugs, undefined]) {
+    if (related.length >= limit) break;
+    const { docs } = await getPosts({
+      categorySlug,
+      excludeIds: [postId, ...related.map((post) => post.id)],
+      limit: limit - related.length,
+    });
+    related.push(...docs);
+  }
+
+  return related;
+}
 
 async function findPostBySlug(slug: string, includeDraft: boolean) {
   const payload = await getPayloadClient();
@@ -144,14 +159,12 @@ export async function getSitemapContent() {
       pagination: false,
       select: {
         slug: true,
-        noIndex: true,
-        canonicalURL: true,
         updatedAt: true,
         categories: true,
         authors: true,
       },
       sort: "-publishedAt",
-      where: { and: publicPostConditions() },
+      where: { and: listedPostConditions() },
     }),
     payload.find({
       collection: "categories",

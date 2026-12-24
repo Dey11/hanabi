@@ -6,14 +6,11 @@ export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { posts, categories, authors } = await getSitemapContent();
-  const indexablePosts = posts.filter(
-    (post) => !post.noIndex && !post.canonicalURL,
-  );
   const latestForCategory = new Map<number, string>();
   const latestForAuthor = new Map<number, string>();
   let latestPostUpdate: string | undefined;
 
-  for (const post of indexablePosts) {
+  for (const post of posts) {
     if (!latestPostUpdate || post.updatedAt > latestPostUpdate) {
       latestPostUpdate = post.updatedAt;
     }
@@ -44,7 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: absoluteUrl("/blog"),
       lastModified: latestPostUpdate,
     },
-    ...indexablePosts.map((post) => ({
+    ...posts.map((post) => ({
       url: absoluteUrl(`/blog/${post.slug}`),
       lastModified: post.updatedAt,
     })),

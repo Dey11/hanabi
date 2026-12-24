@@ -43,7 +43,13 @@ On a serverless host, call `/cms-api/payload-jobs/run?queue=default` at least on
 
 ## Search curation
 
-Only posts closest to what Hanabi sells, plus a few that already get Google impressions, stay indexable. `scripts/curate-blog.ts` holds that list and turns on "Hide from search engines" for every other published post, which also drops it from the sitemap. To bring a post back, add its slug to `INDEXED_SLUGS` and run the script, or clear the checkbox in the CMS (a later run of the script would set it again).
+Only posts closest to what Hanabi sells, plus a few that already get Google impressions, stay indexable. `scripts/curate-blog.ts` holds that list and turns on "Hide from search engines" for every other published post. To bring a post back, add its slug to `INDEXED_SLUGS` and run the script, or clear the checkbox in the CMS (a later run of the script would set it again).
+
+A post is listed when it is published, not hidden from search engines and has no canonical URL override. `listedPostConditions` in `lib/blog/post-visibility.ts` is the one rule behind the blog index, category and author archives, related posts, the RSS feed and the sitemap. Hidden posts still open at their own URL with a `noindex` tag. A category or author with no listed posts returns 404, so keep at least one listed post in each category.
+
+Related articles come from the post's own category first, then from the nearby categories in `lib/blog/related-categories.ts`, then from any listed post. Add new categories to that map.
+
+`/blog/author/hanabi` and its pages redirect to `/blog/author/shreyan-dey` in `next.config.ts`. Older hidden posts still name Hanabi as their author.
 
 `lib/blog/merged-posts.ts` lists articles folded into another one; `next.config.ts` redirects the old URLs. The text added to each surviving article is in `content/blog-merges`.
 
@@ -53,7 +59,17 @@ The script is a dry run by default. It needs the production `DATABASE_URL` and a
 node --env-file=.env --import tsx scripts/curate-blog.ts
 ```
 
-Add `--apply --confirm-site=www.tryhanabi.com` to write. After the redirects are deployed, add `--unpublish-merged` to take the merged articles out of the blog lists and RSS feed.
+Add `--apply --confirm-site=www.tryhanabi.com` to write. After the redirects are deployed, add `--unpublish-merged` to unpublish the merged articles.
+
+## Links between posts
+
+`content/blog-links.json` holds proposed links between listed posts and fixes for links to hidden posts. [blog-internal-links.md](blog-internal-links.md) shows them for review. `scripts/link-blog-posts.ts` applies them. It is a dry run by default, skips edits that are already in place, and stops before writing anything if a sentence has changed or a post has unpublished CMS edits:
+
+```bash
+node --env-file=.env --import tsx scripts/link-blog-posts.ts
+```
+
+Add `--apply --confirm-site=www.tryhanabi.com` to write. The site shows the change within about five minutes. Payload keeps the previous version of each post, so an edit can be undone from the post's Versions tab.
 
 ## Public routes
 
@@ -61,7 +77,7 @@ Add `--apply --confirm-site=www.tryhanabi.com` to write. After the redirects are
 - `/blog/[slug]`: article page
 - `/blog/category/[slug]`: topic archive
 - `/blog/author/[slug]`: author archive
-- `/blog/feed.xml`: RSS feed
+- `/blog/feed.xml`: RSS feed, listed posts only
 - `/sitemap.xml`: public URLs from Payload, generated on every request. Keep it dynamic: Vercel serves a prerendered sitemap as a fixed file that only changes on deploy
 - `/robots.txt`: crawler rules, with portal and CMS paths blocked
 

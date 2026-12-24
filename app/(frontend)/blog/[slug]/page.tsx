@@ -6,7 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BlogCard } from "@/components/blog/blog-card";
 import { JsonLd } from "@/components/blog/json-ld";
-import { getPostBySlug, getPosts } from "@/lib/blog/data";
+import { getPostBySlug, getRelatedPosts } from "@/lib/blog/data";
 import {
   asMedia,
   formatPostDate,
@@ -79,16 +79,7 @@ export default async function PostPage({ params }: PageProps) {
   const hero = imageSource(post.heroImage, "wide");
   const authors = postAuthors(post);
   const categories = postCategories(post);
-  const primaryCategory = categories[0];
-  const relatedPosts = primaryCategory
-    ? (
-        await getPosts({
-          categoryId: primaryCategory.id,
-          excludeId: post.id,
-          limit: 3,
-        })
-      ).docs
-    : [];
+  const relatedPosts = await getRelatedPosts(post.id, categories[0]);
   const canonical = post.canonicalURL || absoluteUrl(`/blog/${post.slug}`);
   const schemaImage = imageSource(post.meta?.image ?? post.heroImage, "social");
   const title = post.title || "Untitled draft";
